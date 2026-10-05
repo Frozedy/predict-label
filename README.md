@@ -101,5 +101,3 @@ predict-label/
 ## Getting started
 
 _Not yet implemented.
-```
-
