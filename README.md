@@ -21,25 +21,6 @@ Labelling dossiers are often submitted while sites still have major conformity d
 | O3 | URL-in, report-out web interface | Report in under 3 minutes |
 | O4 | Validate on 30 real UGE dossiers and document limits | Held-out test set |
 
-## How it works
-
-```mermaid
-flowchart LR
-  U[Project manager] -->|URL| W[Web UI]
-  W --> API[API + job queue]
-  API --> X1[Static analysis<br/>HTML / CSS / JS]
-  API --> X2[Dynamic analysis<br/>headless browser]
-  X2 -.contrast.-> A1[IA-Audit-Auto<br/>CAD-eAcc-A1]
-  X1 --> F[Feature vector]
-  X2 --> F
-  A1 --> F
-  F --> M[Score model]
-  M --> S[SHAP explainer]
-  S --> R[Report builder<br/>web + PDF]
-  R --> W
-  H[(UGE dossiers<br/>anonymised)] --> T[Training pipeline]
-  T --> M
-```
 
 1. **Feature extraction.** Static analysis of the source (ARIA ratio, heading structure, alt text, form labels) plus dynamic analysis in a headless browser (contrast, keyboard behaviour, response time), and contextual features (service type, site age, framework).
 2. **Supervised model.** Random Forest, XGBoost and LightGBM, compared against simple baselines, tuned with 5-fold cross-validation.
