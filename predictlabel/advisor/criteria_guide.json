@@ -1,0 +1,452 @@
+[
+ {
+  "id": "1.1.1",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Contenu non textuel",
+  "what": "Chaque image, icône ou graphique utile a un texte qui dit ce qu'il montre.",
+  "why": "Les personnes aveugles entendent ce texte avec leur lecteur d'écran. Sans lui, elles ne savent pas ce que montre l'image ni à quoi sert un bouton-icône.",
+  "hint": "Ajoutez un attribut alt clair à chaque image utile (alt=\"Logo du ministère\") et alt=\"\" aux images décoratives."
+ },
+ {
+  "id": "1.2.1",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Contenu seulement audio ou vidéo (préenregistré)",
+  "what": "Un enregistrement audio seul a une transcription écrite ; une vidéo sans son a une description écrite ou audio.",
+  "why": "Les personnes sourdes lisent la transcription ; les personnes aveugles écoutent la description de la vidéo muette.",
+  "hint": "Publiez sous chaque podcast ou vidéo muette un texte qui reprend tout son contenu."
+ },
+ {
+  "id": "1.2.2",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Sous-titres (préenregistrés)",
+  "what": "Les vidéos avec du son ont des sous-titres synchronisés.",
+  "why": "Les personnes sourdes ou malentendantes, et toute personne dans un lieu bruyant ou sans son, suivent la vidéo.",
+  "hint": "Ajoutez un fichier de sous-titres (.vtt) relu, pas seulement les sous-titres automatiques."
+ },
+ {
+  "id": "1.2.3",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Audiodescription ou version de remplacement",
+  "what": "Les informations visibles seulement à l'image d'une vidéo sont décrites (audio ou texte).",
+  "why": "Les personnes aveugles comprennent ce qui se passe à l'écran (textes affichés, gestes, schémas).",
+  "hint": "Proposez une transcription complète qui décrit aussi les éléments visuels importants."
+ },
+ {
+  "id": "1.2.4",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Sous-titres (en direct)",
+  "what": "Les vidéos diffusées en direct ont des sous-titres en temps réel.",
+  "why": "Les personnes sourdes suivent les conférences et annonces en direct.",
+  "hint": "Prévoyez un service de sous-titrage en direct pour les diffusions officielles."
+ },
+ {
+  "id": "1.2.5",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Audiodescription (préenregistrée)",
+  "what": "Les vidéos ont une piste audio qui décrit les éléments visuels importants.",
+  "why": "Les personnes aveugles ont accès aux informations montrées uniquement à l'image.",
+  "hint": "Lors du montage, laissez des pauses et enregistrez une voix qui décrit ce qui est montré."
+ },
+ {
+  "id": "1.3.1",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Information et relations",
+  "what": "La structure qu'on voit (titres, listes, tableaux, champs de formulaire) est aussi écrite dans le code.",
+  "why": "Les lecteurs d'écran annoncent « titre », « liste de 5 éléments », « en-tête de colonne » : l'utilisateur comprend l'organisation de la page.",
+  "hint": "Utilisez les bonnes balises : h1-h6 pour les titres, ul/li pour les listes, th pour les en-têtes de tableau, label pour les champs."
+ },
+ {
+  "id": "1.3.2",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Ordre séquentiel logique",
+  "what": "L'ordre de lecture du code suit l'ordre logique du contenu.",
+  "why": "Un lecteur d'écran lit la page dans l'ordre du code : si cet ordre est faux, le texte devient incompréhensible.",
+  "hint": "Écrivez le HTML dans l'ordre de lecture ; ne réordonnez pas le contenu seulement avec le CSS."
+ },
+ {
+  "id": "1.3.3",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Caractéristiques sensorielles",
+  "what": "Les consignes ne reposent pas uniquement sur la forme, la couleur, la position ou le son.",
+  "why": "« Cliquez sur le bouton rond à droite » n'a pas de sens pour une personne qui ne voit pas l'écran.",
+  "hint": "Nommez les éléments dans les consignes : « Cliquez sur le bouton Envoyer »."
+ },
+ {
+  "id": "1.3.4",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Orientation",
+  "what": "Le site fonctionne en mode portrait et en mode paysage.",
+  "why": "Certaines personnes ont leur tablette fixée sur un fauteuil roulant dans une seule orientation.",
+  "hint": "Ne bloquez pas l'orientation de l'écran en CSS ou en JavaScript."
+ },
+ {
+  "id": "1.3.5",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Identifier la finalité des champs",
+  "what": "Les champs sur la personne (nom, e-mail, téléphone) indiquent leur type au navigateur.",
+  "why": "Le navigateur peut remplir automatiquement les champs : moins d'effort pour les personnes ayant des troubles moteurs ou cognitifs.",
+  "hint": "Ajoutez l'attribut autocomplete : autocomplete=\"family-name\", \"email\", \"tel\"."
+ },
+ {
+  "id": "1.4.1",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Utilisation de la couleur",
+  "what": "La couleur n'est jamais le seul moyen de donner une information.",
+  "why": "Les personnes daltoniennes ne distinguent pas certaines couleurs (rouge/vert par exemple).",
+  "hint": "Ajoutez un texte ou une icône : « Champ obligatoire » en plus de la couleur rouge, des liens soulignés."
+ },
+ {
+  "id": "1.4.2",
+  "level": "A",
+  "principle": "Perceptible",
+  "title": "Contrôle du son",
+  "what": "Un son qui démarre tout seul peut être arrêté ou dure moins de 3 secondes.",
+  "why": "Le son couvre la voix du lecteur d'écran : la personne aveugle n'entend plus rien.",
+  "hint": "Évitez la lecture automatique ; sinon, mettez un bouton pause visible en début de page."
+ },
+ {
+  "id": "1.4.3",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Contraste minimum",
+  "what": "Le texte se distingue assez de son fond (rapport de contraste d'au moins 4,5 pour 1).",
+  "why": "Les personnes malvoyantes, les personnes âgées et tout le monde au soleil sur un téléphone peuvent lire le texte.",
+  "hint": "Vérifiez vos couleurs avec un outil de contraste ; évitez le gris clair sur blanc et le texte sur photo."
+ },
+ {
+  "id": "1.4.4",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Redimensionnement du texte",
+  "what": "On peut agrandir le texte jusqu'à 200 % sans perte de contenu.",
+  "why": "Les personnes malvoyantes zooment pour lire.",
+  "hint": "Utilisez des tailles en rem ou em et testez le zoom du navigateur à 200 %."
+ },
+ {
+  "id": "1.4.5",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Texte sous forme d'image",
+  "what": "Le texte est écrit en vrai texte, pas dans une image.",
+  "why": "Le texte d'une image ne peut pas être lu par un lecteur d'écran, ni agrandi proprement, ni traduit.",
+  "hint": "Publiez les annonces et affiches en HTML ; gardez l'image seulement en complément."
+ },
+ {
+  "id": "1.4.10",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Redistribution (Reflow)",
+  "what": "La page reste lisible sur un écran de 320 pixels de large sans faire défiler de gauche à droite.",
+  "why": "Les personnes qui zooment fort (400 %) et les utilisateurs de téléphone lisent sans se perdre.",
+  "hint": "Faites une mise en page adaptative (responsive) et évitez les largeurs fixes en pixels."
+ },
+ {
+  "id": "1.4.11",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Contraste du contenu non textuel",
+  "what": "Les bordures de champs, icônes et boutons se distinguent du fond (contraste d'au moins 3 pour 1).",
+  "why": "Les personnes malvoyantes repèrent où cliquer et où écrire.",
+  "hint": "Donnez aux champs une bordure assez foncée et aux icônes une couleur bien visible."
+ },
+ {
+  "id": "1.4.12",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Espacement du texte",
+  "what": "Le contenu reste lisible si l'utilisateur augmente l'espace entre lignes, mots et lettres.",
+  "why": "Les personnes dyslexiques utilisent souvent un espacement plus grand.",
+  "hint": "Évitez les hauteurs fixes sur les blocs de texte qui coupent le contenu."
+ },
+ {
+  "id": "1.4.13",
+  "level": "AA",
+  "principle": "Perceptible",
+  "title": "Contenu au survol ou au focus",
+  "what": "Les infobulles et menus qui apparaissent au survol peuvent être fermés et ne disparaissent pas trop vite.",
+  "why": "Les personnes qui zooment ou utilisent une loupe ont le temps de lire et peuvent fermer ce qui gêne.",
+  "hint": "Permettez de fermer avec Échap et laissez l'infobulle visible tant que la souris est dessus."
+ },
+ {
+  "id": "2.1.1",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Clavier",
+  "what": "Tout ce qu'on peut faire à la souris peut se faire au clavier.",
+  "why": "Les personnes aveugles et celles qui ne peuvent pas utiliser une souris naviguent au clavier.",
+  "hint": "Utilisez de vrais boutons et liens (button, a) ; testez votre site avec la touche Tab seulement."
+ },
+ {
+  "id": "2.1.2",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Pas de piège au clavier",
+  "what": "On peut toujours sortir d'un élément avec le clavier.",
+  "why": "Une personne qui navigue au clavier ne doit jamais rester bloquée dans un menu, une carte ou une vidéo.",
+  "hint": "Testez chaque composant avec Tab et Échap ; ne bloquez jamais la touche Tab."
+ },
+ {
+  "id": "2.1.4",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Raccourcis clavier",
+  "what": "Les raccourcis d'une seule touche (une lettre) peuvent être désactivés ou modifiés.",
+  "why": "Les logiciels de dictée vocale tapent des lettres qui déclencheraient ces raccourcis par erreur.",
+  "hint": "Utilisez des raccourcis avec Ctrl ou Alt, ou permettez de les désactiver."
+ },
+ {
+  "id": "2.2.1",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Délai réglable",
+  "what": "Quand il y a une limite de temps (session, formulaire), on peut la prolonger.",
+  "why": "Les personnes qui lisent ou tapent lentement ont le temps de finir leur démarche.",
+  "hint": "Avertissez avant la fin de la session et proposez un bouton « Prolonger »."
+ },
+ {
+  "id": "2.2.2",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Mettre en pause, arrêter, masquer",
+  "what": "Ce qui bouge tout seul (carrousel, défilement) peut être mis en pause.",
+  "why": "Le mouvement gêne la lecture des personnes ayant des troubles de l'attention et empêche de lire calmement.",
+  "hint": "Ajoutez un bouton pause aux carrousels et bandeaux défilants."
+ },
+ {
+  "id": "2.3.1",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Pas plus de trois flashs",
+  "what": "Rien ne clignote plus de 3 fois par seconde.",
+  "why": "Les flashs rapides peuvent provoquer des crises d'épilepsie.",
+  "hint": "Évitez les animations qui clignotent ; vérifiez les vidéos avant publication."
+ },
+ {
+  "id": "2.4.1",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Contourner des blocs",
+  "what": "Un lien permet d'aller directement au contenu principal, en sautant le menu.",
+  "why": "Sans ce lien, une personne au clavier doit passer tous les liens du menu sur chaque page.",
+  "hint": "Ajoutez un lien « Aller au contenu » en début de page et une balise main."
+ },
+ {
+  "id": "2.4.2",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Titre de page",
+  "what": "Chaque page a un titre (balise title) qui décrit son contenu.",
+  "why": "Le titre est la première chose lue par le lecteur d'écran et sert à retrouver l'onglet.",
+  "hint": "Écrivez des titres uniques : « Demande d'extrait de naissance - Ministère »."
+ },
+ {
+  "id": "2.4.3",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Parcours du focus",
+  "what": "L'ordre de passage avec la touche Tab est logique.",
+  "why": "Une personne au clavier ne doit pas sauter au hasard d'un endroit à l'autre de la page.",
+  "hint": "Suivez l'ordre du code et n'utilisez pas de tabindex supérieur à 0."
+ },
+ {
+  "id": "2.4.4",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Fonction du lien (selon le contexte)",
+  "what": "On comprend où mène un lien en lisant son texte.",
+  "why": "Les lecteurs d'écran listent les liens : une liste de « cliquez ici » ne veut rien dire.",
+  "hint": "Écrivez des liens explicites : « Télécharger le formulaire (PDF, 200 Ko) »."
+ },
+ {
+  "id": "2.4.5",
+  "level": "AA",
+  "principle": "Utilisable",
+  "title": "Accès multiples",
+  "what": "Il existe plusieurs moyens de trouver une page : menu, recherche, plan du site.",
+  "why": "Chacun trouve l'information de la façon qui lui convient le mieux.",
+  "hint": "Proposez au moins deux moyens, par exemple un moteur de recherche et un plan du site."
+ },
+ {
+  "id": "2.4.6",
+  "level": "AA",
+  "principle": "Utilisable",
+  "title": "En-têtes et étiquettes",
+  "what": "Les titres et les étiquettes décrivent bien le contenu qu'ils introduisent.",
+  "why": "Les personnes aveugles naviguent de titre en titre pour trouver rapidement l'information.",
+  "hint": "Écrivez des titres courts et précis ; un seul h1 par page, sans sauter de niveau."
+ },
+ {
+  "id": "2.4.7",
+  "level": "AA",
+  "principle": "Utilisable",
+  "title": "Visibilité du focus",
+  "what": "On voit toujours quel élément est sélectionné quand on navigue au clavier.",
+  "why": "Sans repère visible, une personne au clavier ne sait pas où elle se trouve sur la page.",
+  "hint": "Ne supprimez jamais le contour de focus (outline) ; mettez-en un bien visible avec :focus-visible."
+ },
+ {
+  "id": "2.5.1",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Gestes pour le pointeur",
+  "what": "Les actions qui demandent un geste complexe (glisser, pincer) ont une alternative simple.",
+  "why": "Les personnes ayant des difficultés motrices ne peuvent pas toujours faire ces gestes.",
+  "hint": "Ajoutez des boutons + et - à côté du zoom d'une carte, des flèches sur un carrousel."
+ },
+ {
+  "id": "2.5.2",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Annulation du pointeur",
+  "what": "Une action se déclenche quand on relâche le clic, pas quand on appuie.",
+  "why": "On peut annuler un clic fait par erreur en glissant le doigt hors du bouton.",
+  "hint": "Utilisez l'événement click plutôt que mousedown ou touchstart."
+ },
+ {
+  "id": "2.5.3",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Étiquette dans le nom",
+  "what": "Le nom donné aux lecteurs d'écran contient le texte visible du bouton.",
+  "why": "Les personnes qui pilotent l'ordinateur à la voix disent le texte qu'elles voient : « clic Envoyer ».",
+  "hint": "Si vous ajoutez un aria-label, commencez-le par le texte visible."
+ },
+ {
+  "id": "2.5.4",
+  "level": "A",
+  "principle": "Utilisable",
+  "title": "Activation par le mouvement",
+  "what": "Les actions déclenchées en secouant ou inclinant le téléphone ont une alternative.",
+  "why": "Certaines personnes ne peuvent pas bouger leur appareil ; d'autres le bougent sans le vouloir.",
+  "hint": "Proposez toujours un bouton pour la même action."
+ },
+ {
+  "id": "3.1.1",
+  "level": "A",
+  "principle": "Compréhensible",
+  "title": "Langue de la page",
+  "what": "La langue principale de la page est indiquée dans le code.",
+  "why": "Le lecteur d'écran choisit la bonne voix : une page arabe lue avec une voix française est incompréhensible.",
+  "hint": "Ajoutez lang=\"fr\" ou lang=\"ar\" (avec dir=\"rtl\") sur la balise html."
+ },
+ {
+  "id": "3.1.2",
+  "level": "AA",
+  "principle": "Compréhensible",
+  "title": "Langue d'un passage",
+  "what": "Un passage dans une autre langue que la page est signalé.",
+  "why": "Sur un site bilingue arabe-français, chaque passage est lu avec la bonne prononciation.",
+  "hint": "Entourez le passage : <span lang=\"ar\">…</span>."
+ },
+ {
+  "id": "3.2.1",
+  "level": "A",
+  "principle": "Compréhensible",
+  "title": "Au focus",
+  "what": "Sélectionner un élément au clavier ne déclenche pas de changement inattendu.",
+  "why": "Une page qui change toute seule désoriente, surtout quand on ne voit pas l'écran.",
+  "hint": "N'ouvrez pas de fenêtre et ne changez pas de page simplement parce qu'un champ reçoit le focus."
+ },
+ {
+  "id": "3.2.2",
+  "level": "A",
+  "principle": "Compréhensible",
+  "title": "À la saisie",
+  "what": "Remplir un champ ou choisir dans une liste ne change pas la page sans prévenir.",
+  "why": "L'utilisateur garde le contrôle et n'est pas envoyé ailleurs par surprise.",
+  "hint": "Ajoutez un bouton « Valider » au lieu de changer de page dès qu'on choisit une option."
+ },
+ {
+  "id": "3.2.3",
+  "level": "AA",
+  "principle": "Compréhensible",
+  "title": "Navigation cohérente",
+  "what": "Les menus sont au même endroit et dans le même ordre sur toutes les pages.",
+  "why": "Les personnes qui ont mémorisé le site, ou qui ont des troubles cognitifs, se repèrent facilement.",
+  "hint": "Utilisez un gabarit commun pour l'en-tête, le menu et le pied de page."
+ },
+ {
+  "id": "3.2.4",
+  "level": "AA",
+  "principle": "Compréhensible",
+  "title": "Identification cohérente",
+  "what": "Les éléments qui ont la même fonction portent le même nom partout.",
+  "why": "Un bouton « Rechercher » qui s'appelle « Chercher » ailleurs crée de la confusion.",
+  "hint": "Gardez les mêmes libellés et icônes pour les mêmes actions."
+ },
+ {
+  "id": "3.3.1",
+  "level": "A",
+  "principle": "Compréhensible",
+  "title": "Identification des erreurs",
+  "what": "Quand une saisie est fausse, l'erreur est décrite en texte.",
+  "why": "Une bordure rouge seule n'est vue ni par les personnes aveugles ni par les daltoniens.",
+  "hint": "Affichez un message près du champ : « Le numéro de CIN doit contenir 8 chiffres »."
+ },
+ {
+  "id": "3.3.2",
+  "level": "A",
+  "principle": "Compréhensible",
+  "title": "Étiquettes ou instructions",
+  "what": "Chaque champ a une étiquette visible et, si besoin, une consigne (format, champ obligatoire).",
+  "why": "Tout le monde sait quoi écrire ; le lecteur d'écran annonce l'étiquette quand on arrive sur le champ.",
+  "hint": "Utilisez une balise label reliée au champ ; n'utilisez pas le placeholder comme seule étiquette."
+ },
+ {
+  "id": "3.3.3",
+  "level": "AA",
+  "principle": "Compréhensible",
+  "title": "Suggestion après une erreur",
+  "what": "Quand c'est possible, le message d'erreur explique comment corriger.",
+  "why": "Les personnes ayant des troubles cognitifs ou peu habituées au numérique terminent leur démarche.",
+  "hint": "Donnez un exemple : « Format attendu : JJ/MM/AAAA »."
+ },
+ {
+  "id": "3.3.4",
+  "level": "AA",
+  "principle": "Compréhensible",
+  "title": "Prévention des erreurs (données importantes)",
+  "what": "Avant d'envoyer une démarche importante (paiement, données juridiques), on peut vérifier, corriger ou annuler.",
+  "why": "On évite les erreurs coûteuses ou difficiles à rattraper.",
+  "hint": "Ajoutez une page récapitulative avec « Modifier » et « Confirmer »."
+ },
+ {
+  "id": "4.1.1",
+  "level": "A",
+  "principle": "Robuste",
+  "title": "Analyse syntaxique",
+  "what": "Le code HTML est correct, notamment sans identifiants (id) en double.",
+  "why": "Les technologies d'assistance s'appuient sur le code : un code cassé peut mal relier une étiquette à son champ.",
+  "hint": "Validez votre HTML et donnez des id uniques. (Critère retiré en WCAG 2.2 mais présent en 2.1.)"
+ },
+ {
+  "id": "4.1.2",
+  "level": "A",
+  "principle": "Robuste",
+  "title": "Nom, rôle et valeur",
+  "what": "Chaque bouton, lien, champ ou composant a un nom et un rôle compris par les technologies d'assistance.",
+  "why": "Un bouton-icône sans nom est annoncé « bouton » sans plus : on ne sait pas à quoi il sert.",
+  "hint": "Donnez un aria-label aux boutons-icônes, un title aux iframes, et utilisez les éléments HTML natifs."
+ },
+ {
+  "id": "4.1.3",
+  "level": "AA",
+  "principle": "Robuste",
+  "title": "Messages d'état",
+  "what": "Les messages qui apparaissent sans changer de page (« Envoyé », « 3 résultats ») sont annoncés.",
+  "why": "Les personnes aveugles savent que leur action a réussi sans devoir chercher le message.",
+  "hint": "Placez ces messages dans une zone role=\"status\" ou aria-live=\"polite\"."
+ }
+]

@@ -1,6 +1,6 @@
 # D2.2 Model evaluation report
 
-Model version `20261030-131503` trained on 181 dossiers from 61 organisations (corpus source: **proxy**, hash `06fc32bff044058b`).
+Model version `20261219-174209` trained on 187 dossiers from 60 organisations (corpus source: **proxy**, hash `f5ff8b1b80a821a5`).
 
 > These numbers come from the proxy corpus (simulated scores). They validate the pipeline,
 > not the accuracy on real UGE dossiers.
@@ -11,61 +11,61 @@ Grouped 5-fold CV by organisation, averaged over seeds [1, 2, 3] (different from
 
 | Model | MAE | 95% CI | RMSE | Median AE | Within 10 pts | Train MAE |
 |---|---|---|---|---|---|---|
-| mean_baseline | 20.53 | 18.19 to 22.84 | 23.34 | 20.23 | 20% | 20.28 |
-| ridge **(selected)** | 5.74 | 4.96 to 6.60 | 7.59 | 4.58 | 85% | 4.76 |
-| random_forest | 6.64 | 5.71 to 7.56 | 8.68 | 5.58 | 80% | 2.29 |
-| xgboost | 5.95 | 5.11 to 6.80 | 8.05 | 4.42 | 80% | 3.18 |
-| lightgbm | 6.21 | 5.34 to 7.05 | 8.24 | 4.97 | 83% | 3.75 |
-| xgboost+augmentation | 5.80 | 4.97 to 6.64 | 7.79 | 4.61 | 83% | 3.41 |
+| mean_baseline | 15.07 | 13.03 to 17.00 | 18.04 | 14.35 | 37% | 14.95 |
+| ridge **(selected)** | 6.49 | 5.74 to 7.29 | 8.05 | 5.16 | 78% | 5.45 |
+| random_forest | 8.10 | 7.13 to 9.15 | 10.24 | 6.75 | 67% | 3.00 |
+| xgboost | 7.20 | 6.41 to 8.00 | 8.78 | 6.01 | 75% | 3.57 |
+| lightgbm | 7.31 | 6.45 to 8.18 | 9.07 | 6.57 | 74% | 1.74 |
+| xgboost+augmentation | 7.11 | 6.38 to 7.87 | 8.67 | 5.98 | 74% | 3.78 |
 
-Prediction interval: score ± 12.0 points (90% target coverage, conformal on out-of-fold residuals).
+Prediction interval: score ± 13.5 points (90% target coverage, conformal on out-of-fold residuals).
 
 ## Tuned hyperparameters
 
-- **random_forest** (tuning CV MAE 6.71): `{"n_estimators": 300, "max_depth": 12, "min_samples_leaf": 1, "max_features": 0.34181076484193307}`
-- **xgboost** (tuning CV MAE 5.92): `{"n_estimators": 400, "max_depth": 2, "learning_rate": 0.027274263124009643, "subsample": 0.638615727339789, "colsample_bytree": 0.5154231324522217, "reg_lambda": 1.160575542009002, "min_child_weight": 7}`
-- **lightgbm** (tuning CV MAE 6.08): `{"n_estimators": 400, "num_leaves": 5, "learning_rate": 0.016989449854177906, "min_child_samples": 18, "subsample": 0.6800384619317188, "colsample_bytree": 0.5864247413294748, "reg_lambda": 0.0732382074172194}`
+- **random_forest** (tuning CV MAE 8.44): `{"n_estimators": 400, "max_depth": 10, "min_samples_leaf": 1, "max_features": 0.3026413175366945}`
+- **xgboost** (tuning CV MAE 7.30): `{"n_estimators": 500, "max_depth": 2, "learning_rate": 0.02342535928214272, "subsample": 0.7232246983196009, "colsample_bytree": 0.42800514133890566, "reg_lambda": 0.40573128139248615, "min_child_weight": 8}`
+- **lightgbm** (tuning CV MAE 7.50): `{"n_estimators": 200, "num_leaves": 12, "learning_rate": 0.03315873525565094, "min_child_samples": 5, "subsample": 0.7603373437298973, "colsample_bytree": 0.4262743919438205, "reg_lambda": 0.5597664636946414}`
 
 ## Feature importance (mean |SHAP|, top 15)
 
 | Feature | Mean |SHAP| |
 |---|---|
-| generic_link_ratio | 2.84 |
-| has_lang | 2.01 |
-| has_title | 1.96 |
-| landmarks | 1.91 |
-| reflow_overflow | 1.89 |
-| focus_visible_ratio | 1.85 |
-| positive_tabindex | 1.61 |
-| img_alt_generic_ratio | 1.56 |
-| heading_skips | 1.51 |
-| input_label_ratio | 1.33 |
-| duplicate_ids | 1.33 |
-| table_header_ratio | 1.31 |
-| skip_link | 1.26 |
-| axe_serious | 1.25 |
-| img_alt_missing_ratio | 1.05 |
+| duplicate_ids | 2.58 |
+| img_alt_missing_ratio | 2.33 |
+| focus_visible_ratio | 1.95 |
+| unnamed_button_ratio | 1.68 |
+| img_alt_generic_ratio | 1.62 |
+| generic_link_ratio | 1.57 |
+| table_header_ratio | 1.56 |
+| landmarks | 1.54 |
+| input_label_ratio | 1.39 |
+| has_lang | 1.39 |
+| skip_link | 1.28 |
+| reflow_overflow | 1.23 |
+| positive_tabindex | 1.21 |
+| axe_serious | 1.19 |
+| contrast_fail_ratio | 1.06 |
 
 ## Importance aggregated by WCAG criterion
 
 | Criterion | Name | Mean |SHAP| |
 |---|---|---|
-| 2.4.4 | Link Purpose (In Context) | 2.84 |
-| 1.3.1 | Info and Relationships | 2.29 |
-| 1.1.1 | Non-text Content | 2.08 |
-| 3.1.1 | Language of Page | 2.06 |
-| 2.4.2 | Page Titled | 1.99 |
-| 1.4.3 | Contrast (Minimum) | 1.93 |
-| 1.4.10 | Reflow | 1.89 |
-| 2.4.1 | Bypass Blocks | 1.89 |
-| 2.4.7 | Focus Visible | 1.85 |
-| 2.4.3 | Focus Order | 1.61 |
-| 4.1.1 | Parsing | 1.33 |
-| 4.1.2 | Name, Role, Value | 0.94 |
-| 2.4.6 | Headings and Labels | 0.76 |
-| 2.1.2 | No Keyboard Trap | 0.73 |
-| 3.3.2 | Labels or Instructions | 0.44 |
-| 2.1.1 | Keyboard | 0.03 |
+| 1.1.1 | Non-text Content | 2.79 |
+| 4.1.1 | Parsing | 2.58 |
+| 4.1.2 | Name, Role, Value | 2.28 |
+| 2.4.7 | Focus Visible | 1.95 |
+| 1.3.1 | Info and Relationships | 1.93 |
+| 2.4.4 | Link Purpose (In Context) | 1.92 |
+| 1.4.3 | Contrast (Minimum) | 1.43 |
+| 3.1.1 | Language of Page | 1.34 |
+| 2.4.1 | Bypass Blocks | 1.27 |
+| 1.4.10 | Reflow | 1.23 |
+| 2.4.3 | Focus Order | 1.20 |
+| 2.1.2 | No Keyboard Trap | 1.02 |
+| 2.4.6 | Headings and Labels | 0.82 |
+| 2.4.2 | Page Titled | 0.70 |
+| 3.3.2 | Labels or Instructions | 0.46 |
+| 2.1.1 | Keyboard | 0.07 |
 
 ## Limits
 

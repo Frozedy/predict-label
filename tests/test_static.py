@@ -44,3 +44,23 @@ def test_framework_detection():
     assert detect_framework('<link href="/wp-content/style.css">') == "wordpress"
     assert detect_framework('<app-root ng-version="17"></app-root>') == "angular"
     assert detect_framework("<p>plain</p>") == "none"
+
+
+def test_arabic_generic_links_and_alts_are_detected():
+    page = """<html lang="ar" dir="rtl"><body>
+      <a href="/a">اضغط هنا</a> <a href="/b">المزيد</a> <a href="/c">طلب شهادة الميلاد</a> <a href="/d">en savoir plus</a>
+      <img src="x.png" alt="صورة"> <img src="y.png" alt="شعار وزارة الصحة">
+    </body></html>"""
+    f = extract_static(page)
+    assert f["generic_link_ratio"] == 3 / 4
+    assert f["img_alt_generic_ratio"] == 1 / 2
+
+
+def test_counts_are_log_scaled_for_the_model():
+    import math
+    from predictlabel.features.schema import encode, NUMERIC_FEATURES
+    raw = {k: 0.0 for k in NUMERIC_FEATURES}
+    raw.update(duplicate_ids=19, input_label_ratio=0.5)
+    row = encode(raw)
+    assert row["duplicate_ids"] == math.log1p(19)
+    assert row["input_label_ratio"] == 0.5  # ratios stay linear

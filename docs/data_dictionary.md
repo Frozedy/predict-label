@@ -50,3 +50,11 @@ Feature values are averages over the sampled pages unless stated otherwise.
 | third_party_scripts | contextual | scripts loaded from other domains | none |
 | pages_sampled | contextual | number of pages analysed | none |
 | framework | contextual | detected stack: none, wordpress, drupal, react, angular, vue (one-hot in the model) | none |
+
+## Encodage pour le modèle
+
+Les comptages sans borne (`heading_skips`, `landmarks`, `duplicate_ids`, `positive_tabindex`, `axe_*`,
+`third_party_scripts`) sont transformés en `log1p` avant d'entrer dans le modèle (`features/schema.py`), car les vrais
+sites ont des comptages bien plus élevés que les sites d'entraînement. Les plages enregistrées dans le modèle
+(`feature_ranges`) sont donc dans cette échelle. Les liens et textes alternatifs génériques sont reconnus en français,
+anglais et arabe.

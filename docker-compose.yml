@@ -1,0 +1,21 @@
+# docker compose up --build                       -> http://localhost:8000
+# docker compose --profile llm up --build         -> avec Ollama pour l'assistant (puis : docker compose exec ollama ollama pull qwen2.5:3b)
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      PL_BLOCK_PRIVATE_URLS: "1"
+      PL_LLM_PROVIDER: ${PL_LLM_PROVIDER:-auto}
+      PL_OLLAMA_URL: http://ollama:11434
+      PL_LLM_MODEL: ${PL_LLM_MODEL:-qwen2.5:3b}
+    volumes:
+      - data:/app/data   # historique, rapports PDF (initialisé avec le corpus de l image)
+  ollama:
+    image: ollama/ollama
+    profiles: ["llm"]
+    volumes:
+      - ollama:/root/.ollama
+volumes:
+  data:
+  ollama:

@@ -3,10 +3,13 @@ from collections import Counter
 
 from bs4 import BeautifulSoup
 
-GENERIC_ALT = {"image", "img", "photo", "picture", "logo", "icon", "banner", "untitled"}
+GENERIC_ALT = {"image", "img", "photo", "picture", "logo", "icon", "banner", "untitled",
+               "صورة", "شعار", "أيقونة"}
 GENERIC_LINK = {
     "click here", "here", "more", "read more", "learn more", "link",
     "cliquez ici", "ici", "lire plus", "en savoir plus", "plus", "suite",
+    # Arabic (bilingual Tunisian portals)
+    "اضغط هنا", "انقر هنا", "هنا", "المزيد", "اقرأ المزيد", "للمزيد", "التفاصيل", "اكتشف المزيد",
 }
 LANDMARK_TAGS = ["header", "nav", "main", "footer", "aside"]
 LANDMARK_ROLES = ["banner", "navigation", "main", "contentinfo", "complementary", "search"]

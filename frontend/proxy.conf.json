@@ -1,0 +1,46 @@
+{
+  "/analyses": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/advisor": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/history": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/benchmarks": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/model": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/fixes": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/health": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/docs": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/openapi.json": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/static": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  },
+  "/classic": {
+    "target": "http://127.0.0.1:8000",
+    "secure": false
+  }
+}

@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 if not exist .venv (
-    echo Run setup.bat first.
+    echo Lancez d'abord setup.bat.
     pause
     exit /b 1
 )

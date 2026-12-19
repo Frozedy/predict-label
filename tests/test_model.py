@@ -1,3 +1,5 @@
+import math
+
 import pytest
 
 from predictlabel import config
@@ -48,8 +50,9 @@ def test_out_of_range_sites_do_not_explode_the_score(predictor, site_url, browse
     heavy = dict(site["features"], page_weight_kb=1e6, load_time_ms=1e5)
     assert predictor.predict(heavy, site["axe_by_criterion"])["score"] == base["score"]
 
-    at_max = dict(site["features"], landmarks=predictor.ranges["landmarks"][1])
-    far = dict(site["features"], landmarks=500)
+    # ranges are stored in model space (log1p for counts), so convert back to a raw count
+    at_max = dict(site["features"], landmarks=math.expm1(predictor.ranges["landmarks"][1]))
+    far = dict(site["features"], landmarks=5000)
     result = predictor.predict(far, site["axe_by_criterion"])
     assert result["score"] == predictor.predict(at_max, site["axe_by_criterion"])["score"]
     assert "landmarks" in result["out_of_range"]

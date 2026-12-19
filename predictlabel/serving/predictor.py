@@ -31,6 +31,13 @@ class Predictor:
                 X.at[0, name] = min(max(value, low), high)
         return X, outside
 
+    def score_only(self, raw_features, service_type="unknown"):
+        """Predicted score without explanation (used by the what-if simulator)."""
+        X = pd.DataFrame([encode(raw_features, service_type)], columns=self.features)
+        X, _ = self.clip(X)
+        lo_bound, hi_bound = self.bundle["target"]["min"], self.bundle["target"]["max"]
+        return float(np.clip(self.model.predict(X)[0], lo_bound, hi_bound))
+
     def predict(self, raw_features, axe_by_criterion, service_type="unknown"):
         X = pd.DataFrame([encode(raw_features, service_type)], columns=self.features)
         X, outside = self.clip(X)

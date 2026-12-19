@@ -1,0 +1,9 @@
+.venv
+.git
+frontend/node_modules
+frontend/.angular
+data
+models
+benchmarks
+**/__pycache__
+.env

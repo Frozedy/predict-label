@@ -1,3 +1,5 @@
+import math
+
 NUMERIC_FEATURES = [
     # static (rendered DOM)
     "img_alt_missing_ratio", "img_alt_generic_ratio", "input_label_ratio", "heading_skips",
@@ -24,9 +26,16 @@ CATEGORICAL_FEATURES = [f"framework_{f}" for f in FRAMEWORKS] + [f"service_{s}" 
 FEATURES = MODEL_NUMERIC + CATEGORICAL_FEATURES
 
 
+# Unbounded counts are log-scaled: real sites can have 10x the counts of the training sites, and
+# a linear effect of "19 duplicate ids" would dominate the score (seen on pm.gov.tn, December 2026).
+LOG_FEATURES = {"heading_skips", "landmarks", "duplicate_ids", "positive_tabindex", "axe_critical", "axe_serious",
+                "axe_moderate", "axe_minor", "third_party_scripts"}
+
+
 def encode(raw, service_type="unknown"):
     """Turn the raw site measurements into the fixed model vector."""
-    row = {name: float(raw[name]) for name in MODEL_NUMERIC}
+    row = {name: math.log1p(max(float(raw[name]), 0.0)) if name in LOG_FEATURES else float(raw[name])
+           for name in MODEL_NUMERIC}
     for f in FRAMEWORKS:
         row[f"framework_{f}"] = float(raw.get("framework", "none") == f)
     service_type = service_type if service_type in SERVICE_TYPES else "unknown"

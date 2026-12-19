@@ -1,4 +1,5 @@
 """Single feature extraction entry point, shared by corpus ingestion and the API."""
+import os
 import time
 from contextlib import contextmanager
 
@@ -16,8 +17,11 @@ MAX_AGGREGATED = {"keyboard_trap", "reflow_overflow"}
 
 @contextmanager
 def open_browser():
+    # PL_CHROMIUM_ARGS: extra Chromium flags, e.g. "--host-resolver-rules=MAP *.demo.tn 127.0.0.1:8765"
+    # to serve local demo sites under readable host names (tests and demonstrations only).
+    extra = os.environ.get("PL_CHROMIUM_ARGS", "").split("||") if os.environ.get("PL_CHROMIUM_ARGS") else []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(args=extra)
         try:
             yield browser
         finally:

@@ -1,0 +1,21 @@
+name,url,service_type,sector
+Présidence du Gouvernement,https://www.pm.gov.tn,info,Gouvernement
+Portail du Gouvernement tunisien,http://www.tunisie.gov.tn,info,Gouvernement
+Idaraty - Portail de l'administration,https://www.idaraty.tn,info,Administration
+Khadamet - Portail unifié des services,https://khadamet.gov.tn,transactional,Administration
+Registre national des entreprises,https://www.registre-entreprises.tn,transactional,Economie
+Imprimerie officielle (IORT),http://www.iort.gov.tn,info,Gouvernement
+Archives nationales,http://www.archives.nat.tn,info,Culture
+Ministère des Finances,https://www.finances.gov.tn,info,Finances
+Douane tunisienne,https://www.douane.gov.tn,transactional,Finances
+Ministère des Technologies de la Communication,https://www.mtc.gov.tn,info,Numérique
+Ministère de l'Education,https://www.education.gov.tn,info,Education
+Vie scolaire,https://viescolaire.education.tn,transactional,Education
+Ministère de l'Enseignement supérieur,https://www.mes.tn,info,Education
+Ministère de l'Industrie (e-industrie),https://www.e-industrie.gov.tn,transactional,Industrie
+Institut national de la statistique,https://www.ins.tn,info,Statistique
+CNSS,https://www.cnss.tn,transactional,Social
+CNAM,https://www.cnam.nat.tn,transactional,Social
+La Poste tunisienne,https://www.poste.tn,transactional,Services
+STEG,https://www.steg.com.tn,transactional,Services
+SONEDE,https://www.sonede.com.tn,transactional,Services

@@ -1,8 +1,8 @@
 [project]
 name = "predictlabel"
-version = "0.1.0"
+version = "0.2.0"
 description = "Predicts the WCAG 2.1 conformity score of a public website from its URL"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 
 [project.scripts]
 predict-label = "predictlabel.cli:main"
@@ -11,7 +11,7 @@ predict-label = "predictlabel.cli:main"
 include = ["predictlabel*"]
 
 [tool.setuptools.package-data]
-predictlabel = ["extractors/vendor/*.js", "features/*.csv", "reports/*.html", "reports/*.json", "serving/static/*"]
+predictlabel = ["extractors/vendor/*.js", "features/*.csv", "reports/*.html", "reports/*.json", "serving/static/*", "serving/web/**/*", "data/*.csv", "advisor/knowledge/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

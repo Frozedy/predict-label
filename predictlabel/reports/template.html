@@ -15,6 +15,12 @@
   dl { display: grid; grid-template-columns: max-content auto; gap: 2pt 12pt; }
   dt { font-weight: bold; }
   dd { margin: 0; word-break: break-all; }
+  .pass { color: #1b5e20; font-weight: bold; } .warn { color: #8a4b00; font-weight: bold; } .fail { color: #b00020; font-weight: bold; }
+  .advice { border-left: 3px solid #0b4f9c; padding-left: 8pt; margin: 8pt 0; page-break-inside: avoid; }
+  .advice h3 { font-size: 11pt; margin: 4pt 0; }
+  pre { background: #f3f3f3; padding: 4pt; font-size: 8.5pt; white-space: pre-wrap; }
+  h2 { page-break-after: avoid; break-after: avoid; } thead { display: table-header-group; }
+  tr { page-break-inside: avoid; break-inside: avoid; } table { page-break-before: auto; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
@@ -33,6 +39,9 @@
   <p><span class="score">{{ result.prediction.score }}/100</span></p>
   <p>{{ t.interval.format(coverage=coverage) }} : {{ result.prediction.interval[0] }} – {{ result.prediction.interval[1] }}</p>
   <p>{{ t.threshold.format(threshold=threshold) }}</p>
+  {% if result.previous %}
+  <p class="{{ 'disclaimer' if result.regression else '' }}">{% if result.regression %}{{ t.regression.format(delta=(-result.previous.delta), date=result.previous.finished_at[:10]) }}{% else %}{{ t.previous.format(score=result.previous.score, date=result.previous.finished_at[:10], delta=result.previous.delta) }}{% endif %}</p>
+  {% endif %}
   {% if result.prediction.out_of_range %}
   <p class="disclaimer">{{ t.out_of_range.format(features=result.prediction.out_of_range | join(", ")) }}</p>
   {% endif %}
@@ -50,6 +59,46 @@
   </table>
   {% else %}
   <p>{{ t.no_blockers }}</p>
+  {% endif %}
+
+  {% set plan = result.action_plan %}
+  {% if plan and plan.steps %}
+  <h2>{{ t.plan }}</h2>
+  <p>{{ t.plan_intro.format(base=plan.base_score, final=plan.final_score) }}
+  {% if plan.steps_to_target %}{{ t.plan_reached.format(threshold=threshold, n=plan.steps_to_target) }}{% elif plan.base_score < threshold %}{{ t.plan_not_reached.format(threshold=threshold) }}{% endif %}</p>
+  <table>
+    <caption class="sr">{{ t.plan }}</caption>
+    <thead><tr><th scope="col">{{ t.step }}</th><th scope="col">{{ t.action }}</th><th scope="col">{{ t.criterion }}</th><th scope="col">{{ t.effort }}</th><th scope="col">{{ t.gain }}</th><th scope="col">{{ t.score_after }}</th></tr></thead>
+    <tbody>
+    {% for s in plan.steps %}
+      <tr><td>{{ loop.index }}</td><td>{{ s.label }}</td><td>{{ s.criteria | join(", ") }}</td><td>{{ s.effort }}</td><td>+{{ s.gain }}</td><td>{{ s.score_after }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if result.checklist %}
+  <h2>{{ t.checklist }}</h2>
+  <table>
+    <caption class="sr">{{ t.checklist }}</caption>
+    <thead><tr><th scope="col">{{ t.check }}</th><th scope="col">{{ t.criterion }}</th><th scope="col">{{ t.status }}</th></tr></thead>
+    <tbody>
+    {% for c in result.checklist["items"] %}
+      <tr><td>{{ c.label }}</td><td>{{ c.criterion }}</td><td class="{{ c.status }}">{{ t["status_" ~ c.status] }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if result.advice %}
+  <h2>{{ t.advice }}</h2>
+  {% for sc, a in result.advice.items() %}{% if a.available %}
+  <div class="advice">
+    <h3>{{ a.title }}</h3>
+    {% if a.requirement %}<p>{{ a.requirement }}</p>{% endif %}
+    {% if a.fix %}<pre>{{ a.fix | replace("```html", "") | replace("```css", "") | replace("```", "") | trim }}</pre>{% endif %}
+  </div>
+  {% endif %}{% endfor %}
   {% endif %}
 
   <h2>{{ t.pages }}</h2>
