@@ -1,0 +1,17 @@
+[project]
+name = "predictlabel"
+version = "0.1.0"
+description = "Predicts the WCAG 2.1 conformity score of a public website from its URL"
+requires-python = ">=3.11"
+
+[project.scripts]
+predict-label = "predictlabel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["predictlabel*"]
+
+[tool.setuptools.package-data]
+predictlabel = ["extractors/vendor/*.js", "features/*.csv", "reports/*.html", "reports/*.json", "serving/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

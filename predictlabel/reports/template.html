@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ t.dir }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t.title }}</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1a1a1a; font-size: 11pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 18pt; margin-bottom: 4pt; }
+  h2 { font-size: 13pt; margin-top: 18pt; border-bottom: 1px solid #999; }
+  .disclaimer { border: 2px solid #8a4b00; background: #fff4e5; padding: 8pt; margin: 10pt 0; }
+  .score { font-size: 28pt; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #777; padding: 4pt 6pt; text-align: start; }
+  th { background: #e8e8e8; }
+  dl { display: grid; grid-template-columns: max-content auto; gap: 2pt 12pt; }
+  dt { font-weight: bold; }
+  dd { margin: 0; word-break: break-all; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ t.title }}</h1>
+  <p class="disclaimer" role="note">{{ disclaimer }}</p>
+  <dl>
+    <dt>{{ t.analysed_url }}</dt><dd>{{ result.url }}</dd>
+    <dt>{{ t.date }}</dt><dd>{{ result.finished_at }}</dd>
+    <dt>{{ t.model }}</dt><dd>{{ result.prediction.model_version }}</dd>
+  </dl>
+</header>
+<main>
+  <h2>{{ t.predicted_score }}</h2>
+  <p><span class="score">{{ result.prediction.score }}/100</span></p>
+  <p>{{ t.interval.format(coverage=coverage) }} : {{ result.prediction.interval[0] }} – {{ result.prediction.interval[1] }}</p>
+  <p>{{ t.threshold.format(threshold=threshold) }}</p>
+  {% if result.prediction.out_of_range %}
+  <p class="disclaimer">{{ t.out_of_range.format(features=result.prediction.out_of_range | join(", ")) }}</p>
+  {% endif %}
+
+  <h2>{{ t.blockers }}</h2>
+  {% if result.prediction.top_blockers %}
+  <table>
+    <caption class="sr">{{ t.blockers }}</caption>
+    <thead><tr><th scope="col">{{ t.criterion }}</th><th scope="col">{{ t.name }}</th><th scope="col">{{ t.impact }}</th></tr></thead>
+    <tbody>
+    {% for b in result.prediction.top_blockers %}
+      <tr><td>{{ b.criterion }}</td><td>{{ b.name }}</td><td>{{ b.impact_points }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>{{ t.no_blockers }}</p>
+  {% endif %}
+
+  <h2>{{ t.pages }}</h2>
+  <ul>{% for p in result.pages %}<li>{{ p }}</li>{% endfor %}</ul>
+
+  <h2>{{ t.method }}</h2>
+  <p>{{ t.method_text }}</p>
+  <p>{{ t.timing.format(seconds=result.duration_s) }}</p>
+</main>
+</body>
+</html>

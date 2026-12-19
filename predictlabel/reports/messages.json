@@ -1,0 +1,42 @@
+{
+  "fr": {
+    "dir": "ltr",
+    "title": "Rapport prédictif de conformité WCAG 2.1",
+    "analysed_url": "Site analysé",
+    "date": "Date de l'analyse",
+    "predicted_score": "Score prédit",
+    "interval": "Intervalle de prédiction ({coverage} %)",
+    "threshold": "Seuil de labellisation AA : {threshold}/100",
+    "blockers": "Les 5 critères les plus bloquants",
+    "criterion": "Critère",
+    "name": "Intitulé",
+    "impact": "Effet estimé sur le score (points)",
+    "no_blockers": "Aucun critère ne fait baisser le score de façon notable.",
+    "pages": "Pages analysées",
+    "method": "Méthode",
+    "method_text": "Le score est estimé par un modèle entraîné sur des dossiers de labellisation, à partir de mesures automatiques (code HTML, rendu dans un navigateur, tests axe-core, navigation au clavier). Les critères qui demandent un jugement humain ne sont pas mesurés.",
+    "model": "Version du modèle",
+    "timing": "Durée de l'analyse : {seconds} s",
+    "out_of_range": "Ce site est différent des sites utilisés pour entraîner le modèle (mesures hors de la plage connue : {features}). Le score est à interpréter avec prudence."
+  },
+  "en": {
+    "dir": "ltr",
+    "title": "WCAG 2.1 conformity prediction report",
+    "analysed_url": "Analysed site",
+    "date": "Analysis date",
+    "predicted_score": "Predicted score",
+    "interval": "Prediction interval ({coverage} %)",
+    "threshold": "AA labelling threshold: {threshold}/100",
+    "blockers": "Top 5 blocking criteria",
+    "criterion": "Criterion",
+    "name": "Name",
+    "impact": "Estimated effect on the score (points)",
+    "no_blockers": "No criterion lowers the score noticeably.",
+    "pages": "Analysed pages",
+    "method": "Method",
+    "method_text": "The score is estimated by a model trained on labelling dossiers, from automatic measurements (HTML code, browser rendering, axe-core tests, keyboard navigation). Criteria that need human judgement are not measured.",
+    "model": "Model version",
+    "timing": "Analysis time: {seconds} s",
+    "out_of_range": "This site differs from the sites the model was trained on (measurements outside the known range: {features}). Treat the score with extra caution."
+  }
+}

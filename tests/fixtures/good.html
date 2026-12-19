@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Portail des services - Ministère</title>
+  <style>
+    body { font-family: sans-serif; color: #1a1a1a; background: #ffffff; max-width: 900px; margin: auto; }
+    a { color: #0b4f9c; }
+    a:focus, button:focus, input:focus { outline: 3px solid #0b4f9c; }
+  </style>
+</head>
+<body>
+  <a href="#contenu">Aller au contenu</a>
+  <header><nav aria-label="Menu principal"><a href="services.html">Nos services</a> <a href="contact.html">Contact</a></nav></header>
+  <main id="contenu">
+    <h1>Services en ligne</h1>
+    <img src="logo.png" alt="Logo du ministère">
+    <h2>Demande de certificat</h2>
+    <p>Remplissez le formulaire pour obtenir votre certificat.</p>
+    <form>
+      <label for="nom">Nom complet</label>
+      <input id="nom" type="text">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email">
+      <button type="submit">Envoyer la demande</button>
+    </form>
+    <h2>Tarifs</h2>
+    <table>
+      <caption>Tarifs des documents</caption>
+      <tr><th scope="col">Document</th><th scope="col">Prix</th></tr>
+      <tr><td>Certificat</td><td>5 DT</td></tr>
+    </table>
+  </main>
+  <footer><p>Ministère - 2026</p></footer>
+</body>
+</html>

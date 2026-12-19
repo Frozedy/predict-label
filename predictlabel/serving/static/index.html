@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predict-Label · WCAG conformity estimator</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">PL</span>
+      <span>
+        <span class="brand-name">Predict-Label</span>
+        <span class="brand-sub">WCAG 2.1 conformity estimator</span>
+      </span>
+    </div>
+    <nav aria-label="Secondary">
+      <a href="/docs">API documentation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">Estimate your WCAG score before filing your labelling dossier</h1>
+    <p>Enter the address of a public website. The tool visits up to three pages, runs automatic accessibility checks
+      and predicts the score the labelling commission is likely to give, with the criteria to fix first.</p>
+  </section>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title" class="card-title">New analysis</h2>
+    <form id="analysis-form" novalidate>
+      <div class="field field-url">
+        <label for="url">Website address</label>
+        <input id="url" name="url" type="url" inputmode="url" autocomplete="url" required
+               placeholder="https://www.example.gov.tn" aria-describedby="url-hint url-error">
+        <p id="url-hint" class="hint">Public pages only. Pages behind a login cannot be analysed.</p>
+        <p id="url-error" class="error-text" hidden></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="service_type">Type of service</label>
+          <select id="service_type" name="service_type">
+            <option value="unknown">Not specified</option>
+            <option value="info">Information portal</option>
+            <option value="form">Online forms</option>
+            <option value="transactional">Transactional service</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lang">Report language</label>
+          <select id="lang" name="lang">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+      <button id="submit" class="btn btn-primary" type="submit">Analyse the website</button>
+    </form>
+  </section>
+
+  <section id="progress" class="card" aria-labelledby="progress-title" hidden>
+    <h2 id="progress-title" class="card-title">Analysis in progress</h2>
+    <p id="progress-url" class="muted"></p>
+    <ol class="steps">
+      <li data-stage="crawling">Loading pages in a browser</li>
+      <li data-stage="extracting">Measuring accessibility features</li>
+      <li data-stage="predicting">Predicting the score</li>
+      <li data-stage="reporting">Writing the PDF report</li>
+    </ol>
+    <p id="status-live" class="sr-only" role="status" aria-live="polite"></p>
+    <p class="muted"><span id="elapsed">0</span> s elapsed · usually under a minute, at most 3</p>
+  </section>
+
+  <section id="error" class="card card-error" role="alert" hidden>
+    <h2 class="card-title">The analysis could not be completed</h2>
+    <p id="error-message"></p>
+  </section>
+
+  <section id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" class="sr-only" tabindex="-1">Result</h2>
+    <div class="result-grid">
+      <article class="card score-card">
+        <h3 class="card-title">Predicted score</h3>
+        <p class="score"><span id="score">–</span><span class="score-max">/100</span></p>
+        <p id="verdict" class="verdict"></p>
+        <div class="scale" aria-hidden="true">
+          <div class="scale-band" id="band"></div>
+          <div class="scale-marker" id="marker"></div>
+          <div class="scale-threshold" style="left: 80%"><span>80</span></div>
+        </div>
+        <div class="scale-labels" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+        <p id="interval" class="muted"></p>
+        <p id="ood" class="notice" hidden></p>
+        <a id="pdf-link" class="btn btn-secondary" href="#" download>Download the PDF report</a>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">Top blocking criteria</h3>
+        <p class="muted">WCAG success criteria that lower the predicted score the most.</p>
+        <ol id="blockers" class="blockers"></ol>
+        <p id="no-blockers" class="muted" hidden>No criterion lowers the score noticeably.</p>
+      </article>
+    </div>
+
+    <article class="card">
+      <h3 class="card-title">Details</h3>
+      <div class="details-grid">
+        <div>
+          <h4>Pages analysed</h4>
+          <ul id="pages" class="plain-list"></ul>
+        </div>
+        <div>
+          <h4>Timing</h4>
+          <dl id="timings" class="timings"></dl>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <aside class="disclaimer" aria-label="Disclaimer">
+    <strong>Decision-support tool.</strong>
+    <span id="disclaimer">This score is an estimate and does not replace the labelling commission's decision.</span>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="wrap">Predict-Label · CAD-eAcc-A2 · research prototype <span id="model-version"></span></div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
